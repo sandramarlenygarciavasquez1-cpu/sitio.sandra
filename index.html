@@ -1,0 +1,151 @@
+<!-- Declaración del tipo de documento (HTML5) -->
+<!DOCTYPE html>
+<!-- Inicio del documento HTML, con idioma español -->
+<html lang="es">
+
+<head>
+    <!-- Codificación de caracteres: permite usar tildes, ñ y emojis -->
+    <meta charset="UTF-8">
+    <!-- Ajuste de visualización para dispositivos móviles (responsive) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Título que aparece en la pestaña del navegador -->
+    <title>Club de Sandra - Formulario de Registro</title>
+    <!-- Enlace al archivo CSS externo para los estilos -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Contenedor principal que envuelve todo el contenido -->
+    <div class="container">
+
+        <!-- Encabezado del sitio -->
+        <header>
+            <!-- Título principal con emoji -->
+            <h1>🚀 Club de Sandra</h1>
+            <!-- Subtítulo debajo del título principal -->
+            <p class="subtitle">¡Únete a nuestra aventura científica!</p>
+        </header>
+
+        <!-- Formulario principal de registro -->
+        <form id="registroForm" class="form-container">
+            
+            <!-- Grupo de campo: Nombre completo -->
+            <div class="form-group">
+                <!-- Etiqueta asociada al campo de texto -->
+                <label for="nombre">Nombre Completo</label>
+                <!-- Campo de entrada de texto -->
+                <input type="text" id="nombre" name="nombre" placeholder="Ej: María González">
+                <!-- Mensaje de error (se mostrará si el campo está vacío) -->
+                <div class="error" id="errorNombre">Por favor escribe tu nombre completo</div>
+            </div>
+
+            <!-- Grupo de campo: Grado escolar -->
+            <div class="form-group">
+                <label for="grado">Grado Escolar</label>
+                <!-- Selector desplegable con los grados -->
+                <select id="grado" name="grado">
+                    <option value="">Selecciona tu grado</option>
+                    <option value="1ro">Primero Básico</option>
+                    <option value="2do">Segundo Básico</option>
+                    <option value="3ro">Tercero Básico</option>
+                    <option value="4to">Cuarto Básico</option>
+                    <option value="5to">Quinto Básico</option>
+                    <option value="6to">Sexto Básico</option>
+                </select>
+                <!-- Mensaje de error si no se selecciona un grado -->
+                <div class="error" id="errorGrado">Por favor selecciona tu grado</div>
+            </div>
+
+            <!-- Grupo de campo: Ciencia favorita -->
+            <div class="form-group">
+                <!-- Título del grupo de opciones -->
+                <label>Ciencia Favorita</label>
+                <!-- Contenedor para las casillas de verificación -->
+                <div class="checkbox-group">
+
+                    <!-- Opción 1: Biología -->
+                    <label class="checkbox-option">
+                        <input type="checkbox" name="ciencia" value="biologia">
+                        <span class="checkmark"></span>
+                        🌱 Biología
+                    </label>
+
+                    <!-- Opción 2: Química -->
+                    <label class="checkbox-option">
+                        <input type="checkbox" name="ciencia" value="quimica">
+                        <span class="checkmark"></span>
+                        🧪 Química
+                    </label>
+
+                    <!-- Opción 3: Física -->
+                    <label class="checkbox-option">
+                        <input type="checkbox" name="ciencia" value="fisica">
+                        <span class="checkmark"></span>
+                        ⚡ Física
+                    </label>
+
+                    <!-- Opción 4: Astronomía -->
+                    <label class="checkbox-option">
+                        <input type="checkbox" name="ciencia" value="astronomia">
+                        <span class="checkmark"></span>
+                        🌟 Astronomía
+                    </label>
+
+                    <!-- Opción 5: Geología -->
+                    <label class="checkbox-option">
+                        <input type="checkbox" name="ciencia" value="geologia">
+                        <span class="checkmark"></span>
+                        🪨 Geología
+                    </label>
+                </div>
+                <!-- Mensaje de error si no se marca ninguna ciencia -->
+                <div class="error" id="errorCiencia">Selecciona al menos una ciencia que te guste</div>
+            </div>
+
+            <!-- Grupo de campo: Color favorito -->
+            <div class="form-group">
+                <label for="color">Color Favorito</label>
+                <!-- Contenedor que incluye el selector de color y su valor -->
+                <div class="color-container">
+                    <!-- Selector de color HTML -->
+                    <input type="color" id="color" name="color" value="#4a6fc7">
+                    <!-- Texto que muestra el código del color elegido -->
+                    <span id="colorText">#4a6fc7</span>
+                </div>
+            </div>
+
+            <!-- Grupo de campo: Mensaje -->
+            <div class="form-group">
+                <label for="mensaje">¿Por qué quieres unirte al Club de Ciencias?</label>
+                <!-- Área de texto donde el usuario explica su motivación -->
+                <textarea id="mensaje" name="mensaje" placeholder="Cuéntanos qué te gusta de la ciencia..." rows="4"></textarea>
+                <!-- Mensaje de error si no se llena -->
+                <div class="error" id="errorMensaje">Por favor escribe un mensaje</div>
+            </div>
+
+            <!-- Botón de envío del formulario -->
+            <button type="submit" class="btn-submit">¡Unirme al Club!</button>
+            
+            <!-- Mensaje de éxito (se mostrará con JavaScript después de enviar el formulario) -->
+            <div class="success-message" id="successMessage">
+                <!-- Ícono de celebración -->
+                <div class="success-icon">🎉</div>
+                <!-- Encabezado de felicitación -->
+                <h3>¡Felicidades!</h3>
+                <!-- Texto de confirmación -->
+                <p>Te has registrado exitosamente en el Club de Ciencias</p>
+                <!-- Contenedor donde se mostrarán los datos del registro -->
+                <div id="resumenDatos"></div>
+            </div>
+        </form>
+
+        <!-- Pie de página -->
+        <footer>
+            <p>© 2025 Club de Ciencias - Para jóvenes exploradores</p>
+        </footer>
+    </div>
+
+    <!-- Enlace al archivo JavaScript externo -->
+    <script src="script.js"></script>
+</body>
+</html>

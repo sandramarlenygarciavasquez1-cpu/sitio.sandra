@@ -1,0 +1,251 @@
+/* Selector universal: resetea estilos base en todos los elementos */
+* {
+    margin: 0; /* Elimina márgenes por defecto */
+    padding: 0; /* Elimina rellenos por defecto */
+    box-sizing: border-box; /* Incluye padding y borde dentro del ancho/alto total */
+    font-family: 'Comic Sans MS', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Fuente por defecto para todo */
+}
+
+/* Estilos globales del body */
+body {
+    background: linear-gradient(135deg, #e0f7fa 0%, #bbdefb 100%); /* Degradado de fondo en diagonal */
+    color: #333; /* Color de texto principal (gris oscuro) */
+    line-height: 1.6; /* Altura de línea para mejor legibilidad */
+    padding: 20px; /* Separación interna alrededor del contenido */
+    min-height: 100vh; /* Altura mínima: toda la ventana visible */
+}
+
+/* Contenedor principal de la página */
+.container {
+    max-width: 600px; /* Ancho máximo del formulario/contenido */
+    margin: 0 auto; /* Centra horizontalmente (arriba/abajo 0, izquierda/derecha auto) */
+    background: white; /* Fondo blanco para contraste */
+    border-radius: 20px; /* Bordes redondeados del contenedor */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); /* Sombra suave para profundidad */
+    overflow: hidden; /* Oculta desbordes (útil para bordes redondeados) */
+}
+
+/* Encabezado del sitio */
+header {
+    background: linear-gradient(135deg, #4a6fc7 0%, #6a4c93 100%); /* Degradado morado/azulado */
+    color: white; /* Texto blanco sobre fondo de color */
+    padding: 30px; /* Espaciado interno */
+    text-align: center; /* Centra el contenido del header */
+}
+
+/* Título principal */
+h1 {
+    font-size: 2.5rem; /* Tamaño grande para el título */
+    margin-bottom: 10px; /* Separación con el subtítulo */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3); /* Sombra para resaltar el texto */
+}
+
+/* Subtítulo debajo del h1 */
+.subtitle {
+    font-size: 1.2rem; /* Tamaño ligeramente mayor al texto normal */
+    opacity: 0.9; /* Leve transparencia para suavizar */
+}
+
+/* Contenedor del formulario */
+.form-container {
+    padding: 30px; /* Espaciado interno general del formulario */
+}
+
+/* Grupo de campo (label + input + error) */
+.form-group {
+    margin-bottom: 25px; /* Separación entre grupos de campos */
+}
+
+/* Etiquetas de los campos */
+label {
+    display: block; /* Ocupa toda la línea (apila encima del input) */
+    margin-bottom: 8px; /* Separación del campo siguiente */
+    color: #555; /* Color de texto más suave que el base */
+    font-weight: 600; /* Seminegrita para destacar */
+    font-size: 16px; /* Tamaño legible */
+}
+
+/* Campos de texto, selects y textareas: estilos comunes */
+input[type="text"],
+select,
+textarea {
+    width: 100%; /* Ocupa todo el ancho disponible */
+    padding: 12px 15px; /* Relleno interno (vertical/horizontal) */
+    border: 2px solid #e1e1e1; /* Borde gris claro */
+    border-radius: 10px; /* Bordes redondeados */
+    font-size: 16px; /* Tamaño de texto cómodo */
+    transition: all 0.3s ease; /* Transición suave al enfocar/hover */
+    background-color: #f9f9f9; /* Fondo ligeramente gris para inputs */
+}
+
+/* Estados de enfoque (cuando el campo está activo) */
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none; /* Elimina el contorno azul por defecto del navegador */
+    border-color: #4a6fc7; /* Borde resalta en color principal */
+    background-color: white; /* Fondo blanco al enfocar */
+    box-shadow: 0 0 0 3px rgba(74, 111, 199, 0.1); /* Resplandor suave alrededor */
+}
+
+/* Contenedor de checkboxes en columna */
+.checkbox-group {
+    display: flex; /* Usa flexbox para distribuir elementos */
+    flex-direction: column; /* Apila verticalmente las opciones */
+    gap: 10px; /* Espacio entre cada opción */
+}
+
+/* Opción individual del checkbox (envoltorio clicable) */
+.checkbox-option {
+    display: flex; /* Alinea input y texto en fila */
+    align-items: center; /* Centra verticalmente input y texto */
+    cursor: pointer; /* Indica que es clicable */
+    padding: 8px; /* Aumenta el área clicable */
+    border-radius: 8px; /* Bordes redondeados del área clicable */
+    transition: background-color 0.3s; /* Suaviza el cambio de fondo en hover */
+}
+
+/* Efecto hover para cada opción de checkbox */
+.checkbox-option:hover {
+    background-color: #f0f4ff; /* Fondo azulado suave al pasar el mouse */
+}
+
+/* Ajustes del input checkbox dentro de la opción */
+.checkbox-option input {
+    margin-right: 10px; /* Separación entre el checkbox y el texto */
+    transform: scale(1.2); /* Hace el checkbox un poco más grande */
+}
+
+/* Contenedor del selector de color y su texto */
+.color-container {
+    display: flex; /* Coloca el selector y el texto en fila */
+    align-items: center; /* Centra verticalmente los elementos */
+    gap: 15px; /* Espacio entre el selector y el texto del color */
+}
+
+/* Estilo del input de tipo color */
+input[type="color"] {
+    width: 60px; /* Ancho del selector de color */
+    height: 40px; /* Alto del selector de color */
+    border: none; /* Sin borde visible */
+    border-radius: 8px; /* Bordes redondeados */
+    cursor: pointer; /* Indica que se puede interactuar */
+}
+
+/* Texto que muestra el color seleccionado */
+#colorText {
+    font-weight: bold; /* Texto en negrita para destacar */
+    color: #4a6fc7; /* Color por defecto del texto hasta que JS lo cambie */
+}
+
+/* Mensajes de error de validación */
+.error {
+    color: #e74c3c; /* Rojo para resaltar errores */
+    font-size: 14px; /* Tamaño más pequeño que el texto base */
+    margin-top: 5px; /* Separación con el campo anterior */
+    display: none; /* Oculto por defecto; se muestra con JS */
+}
+
+/* Botón principal de envío */
+.btn-submit {
+    width: 100%; /* Ocupa todo el ancho del contenedor */
+    padding: 15px; /* Relleno interno cómodo */
+    background: linear-gradient(135deg, #4a6fc7 0%, #6a4c93 100%); /* Degradado del botón */
+    color: white; /* Texto en blanco para contraste */
+    border: none; /* Sin borde */
+    border-radius: 10px; /* Bordes redondeados */
+    font-size: 18px; /* Tamaño de texto grande */
+    font-weight: 600; /* Seminegrita para importancia */
+    cursor: pointer; /* Cursor de mano al pasar por encima */
+    transition: transform 0.2s ease, box-shadow 0.2s ease; /* Transiciones suaves en hover/active */
+    margin-top: 10px; /* Separación superior respecto al contenido previo */
+}
+
+/* Efecto al pasar el mouse sobre el botón */
+.btn-submit:hover {
+    transform: translateY(-2px); /* Levanta ligeramente el botón */
+    box-shadow: 0 5px 15px rgba(74, 111, 199, 0.4); /* Sombra más marcada */
+}
+
+/* Efecto al hacer clic (estado activo) */
+.btn-submit:active {
+    transform: translateY(0); /* Retorna a su posición original */
+}
+
+/* Contenedor del mensaje de éxito (oculto por defecto) */
+.success-message {
+    text-align: center; /* Centra el texto dentro del bloque */
+    background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%); /* Degradado verde de éxito */
+    color: white; /* Texto en blanco */
+    padding: 30px; /* Relleno interno amplio */
+    border-radius: 15px; /* Bordes redondeados */
+    margin-top: 20px; /* Separación respecto al contenido anterior */
+    display: none; /* Oculto; se muestra con JS al validar */
+}
+
+/* Ícono grande del mensaje de éxito */
+.success-icon {
+    font-size: 3rem; /* Tamaño grande para el emoji/ícono */
+    margin-bottom: 15px; /* Separación con el título del éxito */
+}
+
+/* Título dentro del mensaje de éxito */
+.success-message h3 {
+    font-size: 1.8rem; /* Tamaño del encabezado del bloque de éxito */
+    margin-bottom: 10px; /* Separación con el párrafo siguiente */
+}
+
+/* Bloque donde se imprime el resumen de datos */
+#resumenDatos {
+    margin-top: 20px; /* Separación con el texto de éxito */
+    padding: 15px; /* Relleno interno */
+    background: rgba(255, 255, 255, 0.2); /* Fondo blanco semitransparente */
+    border-radius: 10px; /* Bordes redondeados */
+    text-align: left; /* Alinea el resumen a la izquierda */
+}
+
+/* Pie de página */
+footer {
+    text-align: center; /* Centra el texto del footer */
+    padding: 20px; /* Relleno interno */
+    background: #f1f2f6; /* Fondo gris claro */
+    color: #666; /* Texto gris medio */
+    font-size: 0.9rem; /* Tamaño un poco más pequeño */
+}
+
+/* ================== Animaciones ================== */
+
+/* Define la animación "bounce" para efecto rebote */
+@keyframes bounce {
+    0%, 20%, 60%, 100% {
+        transform: translateY(0); /* Posición base en estos puntos */
+    }
+    40% {
+        transform: translateY(-10px); /* Rebote hacia arriba */
+    }
+    80% {
+        transform: translateY(-5px); /* Rebote menor antes de volver a 0 */
+    }
+}
+
+/* Aplica la animación bounce al hover del botón (además del otro hover de arriba) */
+.btn-submit:hover {
+    animation: bounce 0.6s; /* Duración de 0.6s del rebote */
+}
+
+/* ================== Responsive ================== */
+
+/* Reglas para pantallas pequeñas (tablets/móviles) */
+@media (max-width: 768px) {
+    .container {
+        margin: 10px; /* Reduce márgenes para mayor aprovechamiento del espacio */
+    }
+    
+    h1 {
+        font-size: 2rem; /* Disminuye el tamaño del título en pantallas pequeñas */
+    }
+    
+    .form-container {
+        padding: 20px; /* Reduce padding para encajar mejor en móviles */
+    }
+}
